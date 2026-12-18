@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+html { color-scheme: dark; }
+body { @apply bg-zinc-950 text-zinc-100 antialiased; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@layer components {
+  .input { @apply w-full rounded-md border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm outline-none transition duration-200 focus:border-red-500 focus:shadow-[0_0_0_3px_rgba(239,68,68,0.18)]; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md bg-red-600 px-4 py-2 text-sm font-semibold text-white transition duration-200 hover:-translate-y-px hover:bg-red-500 hover:shadow-lg hover:shadow-red-900/40 active:translate-y-0 active:scale-95 disabled:pointer-events-none disabled:opacity-50; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-md border border-zinc-600 px-4 py-2 text-sm font-semibold text-zinc-100 transition duration-200 hover:border-zinc-400 hover:bg-zinc-800 active:scale-95 disabled:pointer-events-none disabled:opacity-50; }
+  .card { @apply rounded-xl border border-zinc-800 bg-zinc-900; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Animations                                                          */
+/* ------------------------------------------------------------------ */
+@keyframes fade-in   { from { opacity: 0 } to { opacity: 1 } }
+@keyframes fade-up   { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }
+@keyframes fade-down { from { opacity: 0; transform: translateY(-8px) } to { opacity: 1; transform: none } }
+@keyframes slide-left { from { opacity: 0; transform: translateX(-28px) } to { opacity: 1; transform: none } }
+@keyframes pop       { from { opacity: 0; transform: scale(.92) translateY(8px) } to { opacity: 1; transform: none } }
+@keyframes toast-in  { from { opacity: 0; transform: translate(-50%, 16px) } to { opacity: 1; transform: translate(-50%, 0) } }
+@keyframes kenburns  { from { transform: scale(1) } to { transform: scale(1.1) } }
+@keyframes grow-up   { from { transform: scaleY(0) } to { transform: scaleY(1) } }
+@keyframes shake     { 0%,100% { transform: none } 20%,60% { transform: translateX(-7px) } 40%,80% { transform: translateX(7px) } }
+@keyframes float     { 0%,100% { transform: translate(0,0) scale(1) } 50% { transform: translate(30px,-40px) scale(1.12) } }
+@keyframes float-2   { 0%,100% { transform: translate(0,0) scale(1) } 50% { transform: translate(-40px,30px) scale(1.18) } }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(234,179,8,.45) } 100% { box-shadow: 0 0 0 22px rgba(234,179,8,0) } }
+@keyframes shimmer   { from { background-position: -200% 0 } to { background-position: 200% 0 } }
+@keyframes grid-pan  { from { background-position: 0 0 } to { background-position: 48px 48px } }
+@keyframes scan      { 0% { transform: translateY(-100%) } 100% { transform: translateY(100vh) } }
+@keyframes badge-glow { 0%,100% { box-shadow: 0 0 0 0 rgba(34,197,94,.55) } 50% { box-shadow: 0 0 10px 3px rgba(34,197,94,.45) } }
+
+.anim-fade-in    { animation: fade-in .4s ease both; }
+.anim-fade-up    { animation: fade-up .55s cubic-bezier(.2,.7,.2,1) both; }
+.anim-fade-down  { animation: fade-down .25s ease both; }
+.anim-slide-left { animation: slide-left .6s cubic-bezier(.2,.7,.2,1) both; }
+.anim-pop        { animation: pop .28s cubic-bezier(.2,.8,.3,1.2) both; }
+.anim-toast      { animation: toast-in .3s ease both; }
+.anim-kenburns   { animation: kenburns 8s ease-out both; }
+.anim-shake      { animation: shake .4s ease; }
+.anim-bar        { transform-origin: bottom; animation: grow-up .8s cubic-bezier(.2,.7,.2,1) both; }
+.anim-float      { animation: float 14s ease-in-out infinite; }
+.anim-float-2    { animation: float-2 18s ease-in-out infinite; }
+.anim-ring       { animation: pulse-ring 2.2s ease-out infinite; }
+.anim-badge-glow { animation: badge-glow 2s ease-in-out infinite; }
+
+/* Stagger children: set style={{ "--i": index }} on each child */
+.stagger > * { animation: fade-up .5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 55ms); }
+
+/* Page transition wrapper (re-mounted on every route change) */
+.page-enter { animation: fade-up .45s cubic-bezier(.2,.7,.2,1) both; }
+
+/* Cards: lift on hover */
+.lift { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.lift:hover { transform: translateY(-4px); box-shadow: 0 14px 30px -12px rgba(0,0,0,.7); }
+
+/* Poster cards in rows */
+.poster-card { transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.poster-card:hover { transform: translateY(-6px) scale(1.03); z-index: 2; }
+.poster-card:hover .poster-frame { box-shadow: 0 18px 34px -14px rgba(239,68,68,.45); }
+.poster-frame { transition: box-shadow .3s ease; }
+
+/* Animated underline for navbar links */
+.nav-link { position: relative; }
+.nav-link::after { content: ""; position: absolute; left: 0; bottom: -4px; height: 2px; width: 100%; background: #ef4444; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+
+/* Logo shimmer */
+.logo-shimmer { background: linear-gradient(90deg, #ef4444 20%, #fca5a5 50%, #ef4444 80%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 5s linear infinite; }
+
+/* Skeleton / table rows */
+.row-in { animation: fade-in .35s ease both; animation-delay: calc(var(--i, 0) * 30ms); }
+
+/* Login backdrops */
+.auth-bg { background: radial-gradient(1200px 600px at 20% -10%, rgba(239,68,68,.18), transparent 60%), radial-gradient(900px 500px at 100% 100%, rgba(59,130,246,.12), transparent 60%), #09090b; }
+.admin-bg { background: radial-gradient(900px 500px at 50% -10%, rgba(234,179,8,.14), transparent 60%), #08080a; }
+.admin-grid { background-image: linear-gradient(rgba(234,179,8,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(234,179,8,.06) 1px, transparent 1px); background-size: 48px 48px; animation: grid-pan 6s linear infinite; mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); }
+.admin-scan { position: absolute; inset-inline: 0; top: 0; height: 120px; background: linear-gradient(to bottom, transparent, rgba(234,179,8,.07), transparent); animation: scan 7s linear infinite; }
+.glass { background: rgba(24,24,27,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0ms !important; transition-duration: .01ms !important; }
+}
